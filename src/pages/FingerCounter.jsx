@@ -57,7 +57,7 @@ export default function FingerCounter(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Finger Counter</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Finger Counter</h2>
       <div style={{display:'grid', gap:16}}>
         <div className="feature-card" style={{padding:16}}>
           <div style={{position:'relative', marginBottom:12}}>
@@ -86,7 +86,7 @@ export default function FingerCounter(){
         </div>
 
         <div className="feature-card" style={{padding:16, textAlign:'center'}}>
-          <h3 style={{marginTop:0}}>Fingers Detected</h3>
+          <h3 style={{marginTop:0, color:'#000000'}}>Fingers Detected</h3>
           <div style={{
             fontSize:72,
             fontWeight:'bold',

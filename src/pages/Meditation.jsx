@@ -60,7 +60,7 @@ export default function Meditation(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Guided Meditation</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Guided Meditation</h2>
       
       {!selected ? (
         <div style={{display:'grid', gap:16}}>
@@ -68,7 +68,7 @@ export default function Meditation(){
             <div key={m.id} className="feature-card" style={{padding:20, cursor:'pointer'}} onClick={() => start(m.id)}>
               <div style={{display:'flex', justifyContent:'space-between', alignItems:'start'}}>
                 <div>
-                  <h3 style={{marginTop:0, marginBottom:8}}>{m.title}</h3>
+                  <h3 style={{marginTop:0, marginBottom:8, color:'#000000'}}>{m.title}</h3>
                   <p style={{color:'var(--muted)', margin:0}}>{m.description}</p>
                   <div style={{marginTop:12, color:'var(--brand)', fontWeight:600}}>
                     {m.duration} minutes
@@ -84,7 +84,7 @@ export default function Meditation(){
       ) : (
         <div style={{display:'grid', gap:24}}>
           <div className="feature-card" style={{padding:32, textAlign:'center'}}>
-            <h3 style={{marginTop:0}}>{selected.title}</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>{selected.title}</h3>
             <div style={{
               fontSize:72,
               fontWeight:'bold',
@@ -108,7 +108,7 @@ export default function Meditation(){
           </div>
 
           <div className="feature-card" style={{padding:16}}>
-            <h3 style={{marginTop:0}}>Meditation Tips</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>Meditation Tips</h3>
             <ul style={{color:'var(--muted)', lineHeight:1.8}}>
               <li>Find a quiet, comfortable space</li>
               <li>Sit or lie down in a relaxed position</li>

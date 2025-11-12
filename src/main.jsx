@@ -24,9 +24,19 @@ import Meditation from './pages/Meditation.jsx'
 import SelfCare from './pages/SelfCare.jsx'
 import Resources from './pages/Resources.jsx'
 import Affirmations from './pages/Affirmations.jsx'
+import Community from './pages/Community.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { AuthProvider } from './store/AuthContext.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+
+// Apply dark mode on initial load
+(function() {
+  const saved = JSON.parse(localStorage.getItem('settings') || '{}')
+  if (saved.dark) {
+    document.documentElement.classList.add('dark-mode')
+    document.documentElement.setAttribute('data-theme', 'dark')
+  }
+})()
 
 const router = createBrowserRouter([
   {
@@ -53,6 +63,7 @@ const router = createBrowserRouter([
       { path: 'self-care', element: <SelfCare /> },
       { path: 'resources', element: <Resources /> },
       { path: 'affirmations', element: <Affirmations /> },
+      { path: 'community', element: <Community /> },
       { path: 'settings', element: <Settings /> },
       { index: true, element: <MoodJournal /> }
     ]

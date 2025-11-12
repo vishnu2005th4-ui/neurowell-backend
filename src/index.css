@@ -638,8 +638,87 @@ body{margin:0;background:var(--bg);color:var(--text);}
   .feature-card{align-items:center}
 }
 
+/* Dark Mode Styles */
+html.dark-mode,
+html[data-theme="dark"] {
+  --bg-app: var(--dark-bg-app);
+  --bg-main: var(--dark-bg-main);
+  --bg-nav: var(--dark-bg-nav);
+  --bg-sidebar: var(--dark-bg-sidebar);
+  --text: var(--dark-text);
+  --text-muted: var(--dark-text-muted);
+  --primary: var(--dark-primary);
+  --primary-light: var(--dark-primary-light);
+  --border: var(--dark-border);
+  --hover: var(--dark-hover);
+  --active: var(--dark-active);
+  --brand: var(--dark-primary);
+  --brand-600: var(--dark-primary);
+  --surface: var(--dark-bg-main);
+  --bg: var(--dark-bg-app);
+  --muted: var(--dark-text-muted);
+  --glass: rgba(255, 255, 255, 0.03);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+}
+
+html.dark-mode body,
+html[data-theme="dark"] body {
+  background: var(--dark-bg-app);
+  color: var(--dark-text);
+}
+
+html.dark-mode .site-header,
+html[data-theme="dark"] .site-header {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.6));
+  border-bottom-color: var(--dark-border);
+}
+
+html.dark-mode .feature-card,
+html[data-theme="dark"] .feature-card {
+  background: var(--dark-bg-main);
+  border-color: var(--dark-border);
+}
+
+html.dark-mode .btn-primary,
+html[data-theme="dark"] .btn-primary {
+  background: linear-gradient(180deg, var(--dark-primary), var(--dark-primary-light));
+}
+
+html.dark-mode .btn-ghost,
+html[data-theme="dark"] .btn-ghost {
+  color: var(--dark-primary);
+}
+
+html.dark-mode .btn-ghost:hover,
+html[data-theme="dark"] .btn-ghost:hover {
+  background: var(--dark-hover);
+}
+
+html.dark-mode .brand-name,
+html[data-theme="dark"] .brand-name {
+  color: var(--dark-text) !important;
+  font-weight: 700 !important;
+}
+
+html.dark-mode .brand-link,
+html[data-theme="dark"] .brand-link {
+  color: var(--dark-text) !important;
+}
+
+html.dark-mode .brand-link .brand-name,
+html[data-theme="dark"] .brand-link .brand-name {
+  color: var(--dark-text) !important;
+  font-weight: 700 !important;
+}
+
+html.dark-mode .app-navbar,
+html[data-theme="dark"] .app-navbar {
+  background: var(--dark-bg-nav) !important;
+  border-bottom-color: var(--dark-border) !important;
+}
+
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0b1220;--surface:#071027;--muted:#9aa4b2;--text:#e6eef6;--brand:#2da0ff;--brand-600:#0f7be6;--glass:rgba(255,255,255,0.03);--shadow:0 10px 30px rgba(2,6,23,0.6)}
-  .site-header{background:linear-gradient(180deg, rgba(11,18,32,0.55), rgba(11,18,32,0.45))}
-  .logo{box-shadow:0 8px 30px rgba(45,160,255,0.12)}
+  :root:not(.dark-mode):not([data-theme="light"]){--bg:#0b1220;--surface:#071027;--muted:#9aa4b2;--text:#e6eef6;--brand:#2da0ff;--brand-600:#0f7be6;--glass:rgba(255,255,255,0.03);--shadow:0 10px 30px rgba(2,6,23,0.6)}
+  :root:not(.dark-mode):not([data-theme="light"]) .site-header{background:linear-gradient(180deg, rgba(11,18,32,0.55), rgba(11,18,32,0.45))}
+  :root:not(.dark-mode):not([data-theme="light"]) .logo{box-shadow:0 8px 30px rgba(45,160,255,0.12)}
 }

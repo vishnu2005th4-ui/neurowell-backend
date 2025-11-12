@@ -32,7 +32,7 @@ export default function SelfCare(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Self-Care Activities</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Self-Care Activities</h2>
       
       <div style={{marginBottom:24, display:'flex', gap:8, flexWrap:'wrap'}}>
         {categories.map(cat => (
@@ -64,7 +64,7 @@ export default function SelfCare(){
               <div style={{fontSize:48}}>{activity.icon}</div>
               <div style={{flex:1}}>
                 <div style={{display:'flex', justifyContent:'space-between', alignItems:'start'}}>
-                  <h3 style={{marginTop:0, marginBottom:8}}>{activity.title}</h3>
+                  <h3 style={{marginTop:0, marginBottom:8, color:'#000000'}}>{activity.title}</h3>
                   {completed.includes(activity.id) && (
                     <span style={{color:'green', fontSize:20}}>✓</span>
                   )}

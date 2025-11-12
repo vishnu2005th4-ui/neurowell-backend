@@ -2,11 +2,12 @@ import { useState, useRef, useEffect } from 'react'
 import { useAuth } from '../store/AuthContext'
 import { sendMessageApi } from '../api/chat'
 import { saveMessage, loadChatHistory } from '../api/chatHistory'
+import { analyzeText } from '../api/textAnalysis'
 
 export default function Chat() {
   const { user } = useAuth()
   const [messages, setMessages] = useState([
-    { id: 'm1', role: 'assistant', content: 'Hi! I'm your NeuroWell bot. How are you feeling today?' }
+    { id: 'm1', role: 'assistant', content: 'Hi! I\'m your NeuroWell bot. How are you feeling today?' }
   ])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -64,11 +65,15 @@ export default function Chat() {
       localStorage.setItem('chat_session_id', currentSessionId)
     }
 
+    // Analyze text for emotion and wellness
+    const analysis = analyzeText(text)
+    
     const userMsg = { 
       id: crypto.randomUUID(), 
       role: 'user', 
       content: text,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      analysis: analysis // Store analysis with message
     }
     
     setMessages(prev => [...prev, userMsg])
@@ -152,7 +157,7 @@ export default function Chat() {
     setSessionId(newSessionId)
     localStorage.setItem('chat_session_id', newSessionId)
     setMessages([
-      { id: 'm1', role: 'assistant', content: 'Hi! I'm your NeuroWell bot. How are you feeling today?' }
+      { id: 'm1', role: 'assistant', content: 'Hi! I\'m your NeuroWell bot. How are you feeling today?' }
     ])
     setError(null)
   }
@@ -161,7 +166,7 @@ export default function Chat() {
     <div className="container" style={{ height: 'calc(100vh - 120px)', padding: 20, display: 'grid', gridTemplateRows: 'auto 1fr auto', gap: 12 }}>
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 12, borderBottom: '1px solid var(--glass)' }}>
-        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 600 }}>AI Chat</h2>
+        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 600, color:'#000000' }}>AI Chat</h2>
         <button 
           onClick={startNewChat}
           className="btn btn-ghost"
@@ -213,26 +218,67 @@ export default function Chat() {
             )}
             <div style={{
               maxWidth: '70%',
-              background: m.role === 'user' ? 'var(--brand)' : 'var(--surface)',
-              color: m.role === 'user' ? '#fff' : 'var(--text)',
-              padding: '12px 16px',
-              borderRadius: 12,
-              boxShadow: '0 2px 8px rgba(16,24,40,0.08)',
-              wordWrap: 'break-word',
-              whiteSpace: 'pre-wrap',
-              position: 'relative'
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8
             }}>
-              {m.content || (m.isStreaming && <span style={{ opacity: 0.5 }}>...</span>)}
-              {m.isStreaming && (
-                <span style={{
-                  display: 'inline-block',
-                  width: 8,
-                  height: 8,
-                  borderRadius: '50%',
-                  background: 'currentColor',
-                  marginLeft: 8,
-                  animation: 'pulse 1.5s ease-in-out infinite'
-                }} />
+              <div style={{
+                background: m.role === 'user' ? 'var(--brand)' : 'var(--surface)',
+                color: m.role === 'user' ? '#fff' : '#000000',
+                padding: '12px 16px',
+                borderRadius: 12,
+                boxShadow: '0 2px 8px rgba(16,24,40,0.08)',
+                wordWrap: 'break-word',
+                whiteSpace: 'pre-wrap',
+                position: 'relative'
+              }}>
+                {m.content || (m.isStreaming && <span style={{ opacity: 0.5 }}>...</span>)}
+                {m.isStreaming && (
+                  <span style={{
+                    display: 'inline-block',
+                    width: 8,
+                    height: 8,
+                    borderRadius: '50%',
+                    background: 'currentColor',
+                    marginLeft: 8,
+                    animation: 'pulse 1.5s ease-in-out infinite'
+                  }} />
+                )}
+              </div>
+              
+              {/* Show analysis for user messages */}
+              {m.role === 'user' && m.analysis && (
+                <div style={{
+                  display: 'flex',
+                  gap: 8,
+                  flexWrap: 'wrap',
+                  fontSize: '0.75rem',
+                  marginTop: -4
+                }}>
+                  <span style={{
+                    padding: '4px 8px',
+                    background: 'rgba(255,255,255,0.2)',
+                    borderRadius: 6,
+                    textTransform: 'capitalize'
+                  }}>
+                    😊 {m.analysis.emotion.emotion} ({m.analysis.emotion.confidence}%)
+                  </span>
+                  <span style={{
+                    padding: '4px 8px',
+                    background: m.analysis.wellness.wellness === 'well' || m.analysis.wellness.wellness === 'mostly_well'
+                      ? 'rgba(34,197,94,0.3)'
+                      : m.analysis.wellness.wellness === 'not_well' || m.analysis.wellness.wellness === 'poor'
+                      ? 'rgba(239,68,68,0.3)'
+                      : 'rgba(255,255,255,0.2)',
+                    borderRadius: 6,
+                    textTransform: 'capitalize'
+                  }}>
+                    {m.analysis.wellness.wellness === 'well' || m.analysis.wellness.wellness === 'mostly_well' ? '✅' : 
+                     m.analysis.wellness.wellness === 'not_well' || m.analysis.wellness.wellness === 'poor' ? '⚠️' : '➖'}
+                    {' '}
+                    {m.analysis.wellness.wellness.replace('_', ' ')} ({m.analysis.wellness.score}%)
+                  </span>
+                </div>
               )}
             </div>
             {m.role === 'user' && (
@@ -281,7 +327,7 @@ export default function Chat() {
               borderRadius: 10,
               border: '1px solid var(--glass)',
               background: 'var(--surface)',
-              color: 'var(--text)',
+              color: '#000000',
               fontFamily: 'inherit',
               fontSize: '0.9375rem',
               resize: 'none',

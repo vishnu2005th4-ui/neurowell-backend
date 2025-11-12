@@ -79,10 +79,10 @@ export default function BackgroundRemoval(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Background Removal</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Background Removal</h2>
       <div style={{display:'grid', gap:16, gridTemplateColumns:'1fr 1fr'}}>
         <div className="feature-card" style={{padding:16}}>
-          <h3 style={{marginTop:0}}>Original Image</h3>
+          <h3 style={{marginTop:0, color:'#000000'}}>Original Image</h3>
           <input 
             type="file" 
             accept="image/*" 
@@ -103,7 +103,7 @@ export default function BackgroundRemoval(){
         </div>
 
         <div className="feature-card" style={{padding:16}}>
-          <h3 style={{marginTop:0}}>Processed Image</h3>
+          <h3 style={{marginTop:0, color:'#000000'}}>Processed Image</h3>
           {processedImage ? (
             <div>
               <img src={processedImage} alt="processed" style={{maxWidth:'100%', borderRadius:12, background:'#f0f0f0'}} />

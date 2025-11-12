@@ -59,7 +59,7 @@ export default function BreathingExercise(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Breathing Exercise</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Breathing Exercise</h2>
       <div style={{display:'grid', gap:24}}>
         <div className="feature-card" style={{padding:32, textAlign:'center'}}>
           <div style={{
@@ -84,7 +84,7 @@ export default function BreathingExercise(){
             <div style={{fontSize:48, fontWeight:'bold', color:'var(--brand)'}}>
               {count}
             </div>
-            <div style={{color:'var(--muted)', marginTop:8}}>Cycles completed</div>
+            <div style={{color:'#000000', marginTop:8, fontWeight:500}}>Cycles completed</div>
           </div>
 
           <div style={{marginTop:24, display:'flex', gap:12, justifyContent:'center'}}>
@@ -97,8 +97,8 @@ export default function BreathingExercise(){
         </div>
 
         <div className="feature-card" style={{padding:16}}>
-          <h3 style={{marginTop:0}}>Settings</h3>
-          <label style={{display:'flex', alignItems:'center', gap:12, marginBottom:12}}>
+          <h3 style={{marginTop:0, color:'#000000'}}>Settings</h3>
+          <label style={{display:'flex', alignItems:'center', gap:12, marginBottom:12, color:'#000000'}}>
             <span>Duration (seconds):</span>
             <input 
               type="number" 
@@ -107,17 +107,17 @@ export default function BreathingExercise(){
               value={duration} 
               onChange={e => setDuration(parseInt(e.target.value))}
               disabled={isActive}
-              style={{padding:8, borderRadius:6, border:'1px solid var(--glass)', width:80}}
+              style={{padding:8, borderRadius:6, border:'1px solid var(--border)', width:80, background:'var(--bg-main)', color:'#000000'}}
             />
           </label>
-          <p style={{color:'var(--muted)', fontSize:14, margin:0}}>
+          <p style={{color:'#000000', fontSize:14, margin:0}}>
             Adjust the breathing duration. Recommended: 4-6 seconds for each phase.
           </p>
         </div>
 
         <div className="feature-card" style={{padding:16}}>
-          <h3 style={{marginTop:0}}>Benefits</h3>
-          <ul style={{color:'var(--muted)', lineHeight:1.8}}>
+          <h3 style={{marginTop:0, color:'#000000'}}>Benefits</h3>
+          <ul style={{color:'#000000', lineHeight:1.8, margin:0, paddingLeft:20}}>
             <li>Reduces stress and anxiety</li>
             <li>Improves focus and concentration</li>
             <li>Promotes better sleep</li>

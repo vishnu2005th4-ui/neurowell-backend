@@ -55,7 +55,7 @@ export default function GestureRecognition(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Gesture Recognition</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Gesture Recognition</h2>
       <div style={{display:'grid', gap:16}}>
         <div className="feature-card" style={{padding:16}}>
           <div style={{position:'relative', marginBottom:12}}>
@@ -85,7 +85,7 @@ export default function GestureRecognition(){
 
         {gesture && (
           <div className="feature-card" style={{padding:16, textAlign:'center'}}>
-            <h3 style={{marginTop:0}}>Detected Gesture</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>Detected Gesture</h3>
             <div style={{
               fontSize:32,
               fontWeight:'bold',

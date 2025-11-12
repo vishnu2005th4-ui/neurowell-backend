@@ -38,7 +38,7 @@ export default function OCR(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>OCR - Text Detection</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>OCR - Text Detection</h2>
       <div style={{display:'grid', gap:16}}>
         <div className="feature-card" style={{padding:16}}>
           <input 
@@ -64,7 +64,7 @@ export default function OCR(){
 
         {text && (
           <div className="feature-card" style={{padding:16}}>
-            <h3 style={{marginTop:0}}>Detected Text:</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>Detected Text:</h3>
             <div style={{
               padding:12,
               background:'#f5f5f5',

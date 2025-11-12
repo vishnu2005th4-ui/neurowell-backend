@@ -100,6 +100,14 @@ export default function Sidebar() {
         </NavLink>
 
         <NavLink 
+          to="/app/community"
+          className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+        >
+          <span className="sidebar-icon">💬</span>
+          <span className="sidebar-text">Community</span>
+        </NavLink>
+
+        <NavLink 
           to="/app/settings"
           className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
         >

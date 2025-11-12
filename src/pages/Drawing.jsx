@@ -24,7 +24,7 @@ export default function Drawing(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Drawing</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Drawing</h2>
       <div className="feature-card" style={{padding:12}}>
         <Stage
           width={800}

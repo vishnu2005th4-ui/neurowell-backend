@@ -85,7 +85,7 @@ export default function ObjectCounting(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Object Counting</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Object Counting</h2>
       <div style={{display:'grid', gap:16}}>
         <div className="feature-card" style={{padding:16}}>
           <input 
@@ -127,7 +127,7 @@ export default function ObjectCounting(){
 
         {count !== null && (
           <div className="feature-card" style={{padding:16}}>
-            <h3 style={{marginTop:0}}>Result:</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>Result:</h3>
             <div style={{
               padding:20,
               background:'var(--brand)',

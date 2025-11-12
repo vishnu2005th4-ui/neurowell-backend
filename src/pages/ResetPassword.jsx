@@ -27,7 +27,7 @@ export default function ResetPassword(){
 
   return (
     <div className="container" style={{padding:20, maxWidth:520}}>
-      <h2 style={{marginTop:0}}>Set a new password</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Set a new password</h2>
       <form onSubmit={submit} style={{display:'grid', gap:12}}>
         <label>
           <div style={{marginBottom:6}}>New password</div>

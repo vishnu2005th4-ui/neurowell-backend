@@ -52,14 +52,14 @@ export default function Affirmations(){
 
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Daily Affirmations</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Daily Affirmations</h2>
       
       <div style={{display:'grid', gap:24}}>
         <div className="feature-card" style={{padding:32, textAlign:'center', minHeight:300, display:'flex', flexDirection:'column', justifyContent:'center'}}>
           <div style={{
             fontSize:24,
             fontWeight:500,
-            color:'var(--text)',
+            color:'#000000',
             lineHeight:1.6,
             marginBottom:24,
             fontStyle:'italic'
@@ -93,7 +93,7 @@ export default function Affirmations(){
 
         {favorites.length > 0 && (
           <div className="feature-card" style={{padding:20}}>
-            <h3 style={{marginTop:0}}>Your Favorite Affirmations</h3>
+            <h3 style={{marginTop:0, color:'#000000'}}>Your Favorite Affirmations</h3>
             <div style={{display:'grid', gap:12}}>
               {favorites.map((affirmation, i) => (
                 <div 
@@ -107,7 +107,7 @@ export default function Affirmations(){
                     alignItems:'center'
                   }}
                 >
-                  <span style={{fontStyle:'italic', color:'var(--text)'}}>"{affirmation}"</span>
+                  <span style={{fontStyle:'italic', color:'#000000'}}>"{affirmation}"</span>
                   <button 
                     className="btn"
                     onClick={() => toggleFavorite(affirmation)}
@@ -122,7 +122,7 @@ export default function Affirmations(){
         )}
 
         <div className="feature-card" style={{padding:16}}>
-          <h3 style={{marginTop:0}}>About Affirmations</h3>
+          <h3 style={{marginTop:0, color:'#000000'}}>About Affirmations</h3>
           <p style={{color:'var(--muted)', lineHeight:1.8}}>
             Daily affirmations are positive statements that can help you challenge and overcome 
             self-sabotaging and negative thoughts. When you repeat them often, and believe in them, 

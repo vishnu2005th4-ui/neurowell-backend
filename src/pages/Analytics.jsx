@@ -13,7 +13,7 @@ const data = [
 export default function Analytics(){
   return (
     <div className="container" style={{padding:20}}>
-      <h2 style={{marginTop:0}}>Analytics</h2>
+      <h2 style={{marginTop:0, color:'#000000'}}>Analytics</h2>
       <div className="feature-card" style={{padding:20}}>
         <div style={{width:'100%', height:300}}>
           <ResponsiveContainer>
